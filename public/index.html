@@ -1,1 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Duck Party</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- LOBBY -->
+    <section id="screen-lobby" class="screen active">
+      <div class="logo">
+        <div class="duck-logo">🦆</div>
+        <h1>DUCK PARTY</h1>
+        <p class="tagline">Brett • Minispiele • Quiz • Anzüglichkeiten</p>
+      </div>
 
+      <div class="lobby-card">
+        <div class="input-group">
+          <label>Dein Name</label>
+          <input id="name-input" type="text" maxlength="14" placeholder="z.B. Erpel McQuack" />
+        </div>
+
+        <div class="duck-select">
+          <label>Wähle deine Ente</label>
+          <div id="duck-picker" class="duck-picker"></div>
+        </div>
+
+        <div class="lobby-actions">
+          <button id="btn-create" class="btn primary">Raum erstellen</button>
+          <div class="or">oder</div>
+          <div class="join-row">
+            <input id="code-input" type="text" maxlength="4" placeholder="CODE" />
+            <button id="btn-join" class="btn secondary">Beitreten</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">Bis zu 8 Spieler • Online • Kling-Humor inklusive</p>
+    </section>
+
+    <!-- WAITING / LOBBY ROOM -->
+    <section id="screen-room" class="screen">
+      <div class="room-header">
+        <div class="room-code">Raum: <span id="room-code">----</span></div>
+        <button id="btn-copy" class="btn small">Code kopieren</button>
+      </div>
+
+      <div class="players-list" id="players-list"></div>
+
+      <div class="room-footer">
+        <p id="waiting-text">Warte auf Spieler…</p>
+        <button id="btn-start" class="btn primary" style="display:none">Spiel starten</button>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="screen-game" class="screen">
+      <header class="game-header">
+        <div class="round-info">Runde <span id="round-num">1</span>/6</div>
+        <div class="phase-label" id="phase-label">Brett</div>
+        <div class="score-board" id="score-board"></div>
+      </header>
+
+      <div class="board-wrapper">
+        <div id="board" class="board"></div>
+      </div>
+
+      <div class="turn-info" id="turn-info">
+        <span id="current-player">–</span> ist dran
+      </div>
+
+      <button id="btn-roll" class="btn primary big" style="display:none">Würfeln 🎲</button>
+
+      <!-- Overlay for dice / events -->
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-content" id="overlay-content"></div>
+      </div>
+
+      <!-- Mini-game area -->
+      <div id="mini-area" class="mini-area hidden">
+        <div id="mini-title" class="mini-title"></div>
+        <div id="mini-container"></div>
+        <div id="mini-progress" class="mini-progress"></div>
+      </div>
+
+      <!-- Quiz area -->
+      <div id="quiz-area" class="quiz-area hidden">
+        <div id="quiz-question" class="quiz-question"></div>
+        <div id="quiz-answers" class="quiz-answers"></div>
+        <div id="quiz-timer" class="quiz-timer"></div>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="screen">
+      <div class="end-content">
+        <div class="winner-duck">🏆🦆</div>
+        <h2 id="winner-name">–</h2>
+        <p id="winner-text" class="winner-text"></p>
+        <button id="btn-again" class="btn primary">Nochmal</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
